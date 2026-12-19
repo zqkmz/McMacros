@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "com.mcmacros.macro.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "mcmacros-common.refmap.json",
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 JAVA = ROOT / "common/src/main/java"
-CATALOGS = JAVA / "com/jsmacrosce/jsmacros/client/api/classes/types"
+CATALOGS = JAVA / "com/mcmacros/macro/client/api/classes/types"
 
 
 class Text(HTMLParser):
@@ -46,8 +46,8 @@ def target_name(source, target):
 
 def check(version):
     generated = ROOT / "build/docs/targets" / version
-    python = generated / "python/JsMacrosAC"
-    typescript = next((generated / "typescript/headers").glob("JsMacros-*.d.ts")).read_text()
+    python = generated / "python/McMacrosAC"
+    typescript = next((generated / "typescript/headers").glob("McMacros-*.d.ts")).read_text()
     markdown = next((generated / "vitepress/content").glob("*/" + version))
     html = next((generated / "web").iterdir())
     exports_checked = 0
@@ -59,7 +59,7 @@ def check(version):
         py = (python / (namespace + ".py")).read_text()
         tree = ast.parse(py)
         md = (markdown / "types" / (namespace + ".md")).read_text()
-        web = Text((html / "com/jsmacrosce/jsmacros/client/api/classes/types" / (namespace + ".html")).read_text()).normalized()
+        web = Text((html / "com/mcmacros/macro/client/api/classes/types" / (namespace + ".html")).read_text()).normalized()
         ts = typescript.split("declare namespace " + namespace + " {\n", 1)[1].split("\n}\n", 1)[0]
         assert len(re.findall(r"^    const \w+:", ts, re.M)) == len(aliases), namespace
         initializer = (python / "__init__.py").read_text()

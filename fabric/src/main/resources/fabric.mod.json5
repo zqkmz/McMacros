@@ -3,34 +3,30 @@
   "id": "mcmacros",
   "version": "${version}",
   "name": "McMacros",
-  "description": "使いやすく改造したマクロmod。JsMacros Community Edition をもとにしています。\nEasy-to-use macro mod, based on JsMacros Community Edition.",
+  "description": "かんたんに作って動かせる、日本語のマクロmod。\nAn easy-to-use macro mod for Minecraft.",
   "authors": [
     "McMacros"
   ],
-  "contributors": [
-    "East_Arctica (JsMacros CE)",
-    "wagyourtail (JsMacros)"
-  ],
   "contact": {
-    "sources": "https://github.com/JsMacrosCE/JsMacros"
+    "sources": "https://github.com/zqkmz/McMacros"
   },
   "license": "MPL-2.0",
-  "icon": "assets/jsmacrosce/icon.png",
+  "icon": "assets/mcmacros/icon.png",
   "environment": "client",
   "entrypoints": {
     "main": [
-      "com.jsmacrosce.jsmacros.fabric.client.JsMacrosFabric"
+      "com.mcmacros.macro.fabric.client.McMacrosFabric"
     ],
     "client": [
-      "com.jsmacrosce.jsmacros.fabric.client.JsMacrosFabric"
+      "com.mcmacros.macro.fabric.client.McMacrosFabric"
     ],
     "modmenu": [
-      "com.jsmacrosce.jsmacros.fabric.client.ModMenuEntry"
+      "com.mcmacros.macro.fabric.client.ModMenuEntry"
     ]
   },
   "mixins": [
-    "jsmacrosce-common.mixins.json",
-    "jsmacrosce-fabric.mixins.json"
+    "mcmacros-common.mixins.json",
+    "mcmacros-fabric.mixins.json"
   ],
   "accessWidener": "accesswideners/${access_widener}",
   "depends": {

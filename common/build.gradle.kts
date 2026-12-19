@@ -119,7 +119,7 @@ val testStringHashTrie by tasks.registering(JavaExec::class) {
     description = "Checks StringHashTrie contents, lookups and internal shape against a reference set"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.StringHashTrieTest")
+    mainClass.set("com.mcmacros.StringHashTrieTest")
 }
 
 tasks.named<Test>("test") {
@@ -137,7 +137,7 @@ val testBuiltinEventJoinability = tasks.register<JavaExec>("testBuiltinEventJoin
     description = "Checks built-in event joinability still matches the Events guide"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.BuiltinEventJoinabilityTest")
+    mainClass.set("com.mcmacros.BuiltinEventJoinabilityTest")
     args(sourceSets.main.get().output.classesDirs.files.map { it.absolutePath })
 }
 tasks.named("check") {
@@ -154,7 +154,7 @@ val testSurfaceRenderTypes = tasks.register<JavaExec>("testSurfaceRenderTypes") 
     description = "Checks overlay shader inputs, vertex layouts and render state"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.SurfaceRenderTypesTest")
+    mainClass.set("com.mcmacros.SurfaceRenderTypesTest")
 }
 tasks.named("check") {
     dependsOn(testSurfaceRenderTypes)
@@ -165,7 +165,7 @@ val testClientCompat = tasks.register<JavaExec>("testClientCompat") {
     description = "Checks version-specific GUI/render adapter dispatch and scoped replacements"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.ClientCompatTest")
+    mainClass.set("com.mcmacros.ClientCompatTest")
 }
 tasks.named("check") {
     dependsOn(testClientCompat)
@@ -176,7 +176,7 @@ val testFormattingCompat = tasks.register<JavaExec>("testFormattingCompat") {
     description = "Checks legacy formatting IDs and color lookup boundaries"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.FormattingCompatTest")
+    mainClass.set("com.mcmacros.FormattingCompatTest")
 }
 tasks.named("check") {
     dependsOn(testFormattingCompat)
@@ -187,7 +187,7 @@ val testColorMath = tasks.register<JavaExec>("testColorMath") {
     description = "Checks packed-ARGB packing, validation and the render alpha policy"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.ColorMathTest")
+    mainClass.set("com.mcmacros.ColorMathTest")
 }
 tasks.named("check") {
     dependsOn(testColorMath)
@@ -198,7 +198,7 @@ val testDraw3DCollection = tasks.register<JavaExec>("testDraw3DCollection") {
     description = "Checks Draw3D element snapshots, removal, clearing and visibility state"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.Draw3DCollectionTest")
+    mainClass.set("com.mcmacros.Draw3DCollectionTest")
 }
 tasks.named("check") {
     dependsOn(testDraw3DCollection)
@@ -212,7 +212,7 @@ if (stonecutter.current.parsed >= "26.1") {
         description = "Checks the legacy movement-blocking predicate without starting a client"
         dependsOn(tasks.named("testClasses"))
         classpath = sourceSets["test"].runtimeClasspath
-        mainClass.set("com.jsmacrosce.BlockStateHelperTest")
+        mainClass.set("com.mcmacros.BlockStateHelperTest")
     }
     tasks.named("check") {
         dependsOn(testBlockStateHelper)
@@ -225,7 +225,7 @@ listOf("InputCompat", "PacketBufferCompat", "ScriptTypeRegistry").forEach { chec
         description = "Checks $checkName compatibility contracts without starting a client"
         dependsOn(tasks.named("testClasses"))
         classpath = sourceSets["test"].runtimeClasspath
-        mainClass.set("com.jsmacrosce.${checkName}Test")
+        mainClass.set("com.mcmacros.${checkName}Test")
     }
     tasks.named("check") { dependsOn(adapterCheck) }
 }
@@ -236,7 +236,7 @@ if (stonecutter.current.parsed >= "26.2") {
         description = "Checks native overlay submission order, depth phases and pose snapshots"
         dependsOn(tasks.named("testClasses"))
         classpath = sourceSets["test"].runtimeClasspath
-        mainClass.set("com.jsmacrosce.RenderSinkTest")
+        mainClass.set("com.mcmacros.RenderSinkTest")
     }
     tasks.named("check") {
         dependsOn(testRenderSink)
@@ -249,7 +249,7 @@ if (stonecutter.current.parsed >= "26.3") {
         description = "Checks common Mixin member descriptors and injection selectors against the exact target"
         dependsOn(tasks.named("testClasses"))
         classpath = sourceSets["test"].runtimeClasspath
-        mainClass.set("com.jsmacrosce.MixinBindingsTest")
+        mainClass.set("com.mcmacros.MixinBindingsTest")
         args(sourceSets.main.get().output.classesDirs.files.map { it.absolutePath })
     }
     val defaultsCheck = tasks.register<JavaExec>("testVanillaDataDefaults") {
@@ -257,7 +257,7 @@ if (stonecutter.current.parsed >= "26.3") {
         description = "Checks vanilla brewing and fuel fallback data without starting a client or server"
         dependsOn(tasks.named("testClasses"))
         classpath = sourceSets["test"].runtimeClasspath
-        mainClass.set("com.jsmacrosce.VanillaDataDefaultsTest")
+        mainClass.set("com.mcmacros.VanillaDataDefaultsTest")
     }
     tasks.named("check") { dependsOn(defaultsCheck, mixinCheck) }
 }

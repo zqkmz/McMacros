@@ -64,18 +64,18 @@ dependencies {
 // Collect extension jar names for dependencies property
 fun getExtensionJarPaths(): String =
     extensionJars.files.joinToString(", ") { file ->
-        "\"META-INF/jsmacroscedeps/${file.name}\""
+        "\"META-INF/mcmacrosdeps/${file.name}\""
     }
 
 tasks.named<ProcessResources>("processResources") {
     // Embed extension jars into the final jar
     dependsOn(extensionJars)
     from(extensionJars) {
-        into("META-INF/jsmacroscedeps")
+        into("META-INF/mcmacrosdeps")
     }
 
-    // Add dependencies expansion for jsmacros.extension.json
-    filesMatching("jsmacrosce.extension.json") {
+    // Add dependencies expansion for mcmacros.extension.json
+    filesMatching("mcmacros.extension.json") {
         expand(mapOf("dependencies" to getExtensionJarPaths()))
     }
 
@@ -99,10 +99,10 @@ fletchingTable {
         applyMixinConfig = false
     }
     mixins.register(sourceSets.main) {
-        mixin("default", "jsmacrosce-common.mixins.json5") {
+        mixin("default", "mcmacros-common.mixins.json5") {
             env("CLIENT")
         }
-        mixin("fabric", "jsmacrosce-fabric.mixins.json5") {
+        mixin("fabric", "mcmacros-fabric.mixins.json5") {
             env("CLIENT")
         }
     }
@@ -110,8 +110,8 @@ fletchingTable {
         extension(
             "json",
             "fabric.mod.json5",
-            "jsmacrosce-common.mixins.json5",
-            "jsmacrosce-fabric.mixins.json5"
+            "mcmacros-common.mixins.json5",
+            "mcmacros-fabric.mixins.json5"
         )
     }
 }

@@ -1,5 +1,5 @@
 plugins {
-    id("jsmacros-extension")
+    id("mcmacros-extension")
 }
 
 val minecraftVersion = EXTENSION_CORE_TARGET

@@ -1,37 +1,29 @@
-# JsMacrosCE
+# McMacros
 
-This mod allows for the development of scripts to interact with the chat, and other parts of the world, using a
-scripting language.  
-More information and documentation of all features and modules can be found on the
-website: <https://jsmacrosce.com>
+かんたんに作って動かせる、日本語のマクロmodです（Minecraft Java版 1.21.11 / Fabric）。
 
-[**Join The JsMacros Discord**](https://discord.gg/UaB82D59Fu)
+- JavaScriptで書いたマクロを、キー1つでオン・オフ
+- サーバーに入った時など、決まったタイミングで自動実行
+- 切断しても、入り直したら自動で再開
+- 動いているマクロを画面の右上に表示
+- 黒基調の見やすい画面と日本語表示
 
-## Downloads/Releases
+## 入れ方
 
-[![Build Dev](https://github.com/JsMacrosCE/JsMacros/actions/workflows/dev.yml/badge.svg)](https://github.com/JsMacrosCE/JsMacros/actions/workflows/dev.yml)
-[![Build Release](https://github.com/JsMacrosCE/JsMacros/actions/workflows/release.yml/badge.svg)](https://github.com/JsMacrosCE/JsMacros/actions/workflows/release.yml)
+1. [Fabric Loader](https://fabricmc.net/) と [Fabric API](https://modrinth.com/mod/fabric-api) を入れます。
+2. [Releases](https://github.com/zqkmz/McMacros/releases) から `mcmacros-*.jar` をダウンロードして、`mods` フォルダに入れます。
+3. ゲーム内で **K** キーを押すと、McMacrosの画面が開きます。
 
-### For the releases of both fabric and neoforge versions see:
+マクロのファイルは `config/McMacros/Macros/` に置きます。
 
-* [Modrinth](https://modrinth.com/mod/jsmacrosce)
-* [GitHub releases](https://github.com/JsMacrosCE/JsMacros/releases)
+## ビルド
 
-## Extensions
+```
+./gradlew :fabric:1.21.11:build
+```
 
-Extensions allow you to code in languages other than the default language JavaScript, and some even have performance
-benefits.
+`fabric/versions/1.21.11/build/libs/` にjarができます。
 
-#### [More about extensions](https://jsmacrosce.com/?/extensions.html)
+## ライセンス
 
-## Nightly Builds
-
-
-Development builds are automatically published for testing on each commit to the `main` branch. These builds are accessible via the [GitHub Releases page](https://github.com/JsMacrosCE/JsMacros/releases).
-
-## Acknoledgements
-
-[
-![JProfiler](https://www.ej-technologies.com/images/product_banners/jprofiler_small.png)
-Thank You to JProfiler for usage of the Java Profiler tool for optimizing jsmacros!
-](https://www.ej-technologies.com/products/jprofiler/overview.html)
+[MPL-2.0](LICENSE)。詳しくは [NOTICE.md](NOTICE.md) を見てください。

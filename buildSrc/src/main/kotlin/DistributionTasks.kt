@@ -184,10 +184,10 @@ fun verifyDevkit(archive: File, minecraftVersions: List<String>, releaseVersion:
             requireEntry("$minecraft/web/index.html")
             requireEntry("$minecraft/typescript/tsconfig.json")
             requireEntry("$minecraft/typescript/headers/Graal.d.ts")
-            requireEntry("$minecraft/typescript/headers/JsMacros-$releaseVersion.d.ts")
+            requireEntry("$minecraft/typescript/headers/McMacros-$releaseVersion.d.ts")
             requireEntry("$minecraft/python/README.md")
             check(zip.entries().asSequence().any {
-                it.name.startsWith("$minecraft/python/JsMacrosAC/") && it.name.endsWith(".py") && it.size > 0
+                it.name.startsWith("$minecraft/python/McMacrosAC/") && it.name.endsWith(".py") && it.size > 0
             }) { "Incomplete devkit: missing Python stubs for $minecraft" }
             requireEntry("vitepress/$docsVersion/$minecraft/index.html")
         }
@@ -199,7 +199,7 @@ fun verifyDevkit(archive: File, minecraftVersions: List<String>, releaseVersion:
 
 fun verifySharedExtension(archive: File) {
     ZipFile(archive).use { zip ->
-        check(zip.getEntry("META-INF/services/com.jsmacrosce.jsmacros.core.extensions.Extension") != null) {
+        check(zip.getEntry("META-INF/services/com.mcmacros.macro.core.extensions.Extension") != null) {
             "Missing extension service descriptor in ${archive.name}"
         }
         val classes = zip.entries().asSequence().filter { it.name.endsWith(".class") }.toList()

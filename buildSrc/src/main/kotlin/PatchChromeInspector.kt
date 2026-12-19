@@ -17,7 +17,7 @@ import java.util.zip.ZipOutputStream
  * Refuses Chrome DevTools Protocol evaluations that ask for side-effect-free behaviour.
  *
  * Chrome DevTools sends `throwOnSideEffect: true` for the grey inline previews it shows
- * while the user is still typing. The Chrome Inspector version JsMacrosCE embeds records
+ * while the user is still typing. The Chrome Inspector version McMacros embeds records
  * that flag but never checks it, so a preview can run arbitrary script code, including
  * code the user never submitted. Checking the request at the CDP dispatch boundary stops
  * the preview before it reaches the language runtime. An explicit Enter in the Console
@@ -160,7 +160,7 @@ abstract class PatchChromeInspectorTask : DefaultTask() {
         const val JSON_OBJECT = "org/graalvm/shadowed/org/json/JSONObject"
 
         const val REJECTION_MESSAGE =
-            "JsMacrosCE refuses throwOnSideEffect evaluation because the inspector cannot " +
+            "McMacros refuses throwOnSideEffect evaluation because the inspector cannot " +
                 "prove the expression is free of side effects"
     }
 }

@@ -27,21 +27,21 @@ fun main(args: Array<String>) {
                 "-Dorg.gradle.jvmargs=-Xmx512m", "-Dorg.gradle.configuration-cache=false")
             .build()
         check(result.output.contains("Verified 16 release assets")) { result.output }
-        val expected = versions.flatMap { mc -> loaders.map { "jsmacrosce-$mc-$it-$release.jar" } }.toSet() +
-            setOf("jsmacrosce-devkit-$release.zip", "jsmacrosce-ext-graalpy-$release.jar")
+        val expected = versions.flatMap { mc -> loaders.map { "mcmacros-$mc-$it-$release.jar" } }.toSet() +
+            setOf("mcmacros-devkit-$release.zip", "mcmacros-ext-graalpy-$release.jar")
         check(File(fixture, "assets.txt").readLines().toSet() == expected)
         check(File(fixture, "dist").walkTopDown().filter(File::isFile).map(File::getName).toSet() == expected)
-        val devkit = File(fixture, "dist/jsmacrosce-devkit-$release.zip")
+        val devkit = File(fixture, "dist/mcmacros-devkit-$release.zip")
         ZipFile(devkit).use { zip ->
             check(zip.entries().asSequence().none { it.name.startsWith("99.0/") || it.name.startsWith("vitepress/99.0/") })
             versions.forEach { mc ->
-                for (relative in listOf("web/index.html", "typescript/headers/JsMacros-$release.d.ts", "python/JsMacrosAC/Core.py")) {
+                for (relative in listOf("web/index.html", "typescript/headers/McMacros-$release.d.ts", "python/McMacrosAC/Core.py")) {
                     check(zip.getInputStream(zip.getEntry("$mc/$relative")).readBytes().contentEquals(
                         File(fixture, "build/docs/targets/$mc/$relative").readBytes()))
                 }
             }
         }
-        val extension = File(fixture, "dist/extensions/jsmacrosce-ext-graalpy-$release.jar")
+        val extension = File(fixture, "dist/extensions/mcmacros-ext-graalpy-$release.jar")
         check(extension.readBytes().contentEquals(File(fixture, "extension/graal/python/build/libs/python.jar").readBytes()))
         checks += 5
 
@@ -64,7 +64,7 @@ fun main(args: Array<String>) {
             rejectArchive(devkit, File(fixture, "missing-target.zip"), { it == "vitepress/${docsDirectoryName(release)}/26.3/index.html" }) {
                 verifyDevkit(it, versions, release)
             }
-            rejectArchive(devkit, File(fixture, "missing-python.zip"), { it.startsWith("1.21.5/python/JsMacrosAC/") }) {
+            rejectArchive(devkit, File(fixture, "missing-python.zip"), { it.startsWith("1.21.5/python/McMacrosAC/") }) {
                 verifyDevkit(it, versions, release)
             }
             rejectArchive(devkit, File(fixture, "missing-ts-support.zip"), { it == "26.3/typescript/headers/Graal.d.ts" }) {
@@ -95,7 +95,7 @@ private fun writeFixture(root: File, repository: File, release: String) {
     write("stonecutter.active", "26.3\n")
     write("build.gradle.kts", """
         import org.gradle.api.tasks.bundling.Jar
-        plugins { id("jsmacros-extension") }
+        plugins { id("mcmacros-extension") }
         version = "$release"
         check(java.toolchain.languageVersion.get().asInt() == 21)
         check(tasks.named<JavaCompile>("compileJava").get().options.release.get() == 21)
@@ -124,7 +124,7 @@ private fun writeFixture(root: File, repository: File, release: String) {
         tasks.register("createDistSite")
         targets.forEach { tasks.register("copyDocs" + it.replace(".", "")) }
         val distribution = registerDistributionTasks(
-            "jsmacrosce", targets, targets, documentationTargets, listOf("fabric", "neoforge"),
+            "mcmacros", targets, targets, documentationTargets, listOf("fabric", "neoforge"),
             listOf(SharedExtensionArtifact(":extension:graal:python", "graalpy")), layout.projectDirectory.dir("dist")
         )
         tasks.register("dumpReleaseAssets") {
@@ -133,7 +133,7 @@ private fun writeFixture(root: File, repository: File, release: String) {
         }
     """.trimIndent())
     File(repository, "docs/devkit").copyRecursively(File(root, "docs/devkit"), overwrite = true)
-    write("fixtures/extension/META-INF/services/com.jsmacrosce.jsmacros.core.extensions.Extension", "FixtureExtension\n")
+    write("fixtures/extension/META-INF/services/com.mcmacros.macro.core.extensions.Extension", "FixtureExtension\n")
     write("fixtures/FixtureExtension.java", "public class FixtureExtension {}\n")
     check(ToolProvider.getSystemJavaCompiler().run(null, null, null,
         "--release", "21", "-d", File(root, "fixtures/extension").path,
@@ -143,9 +143,9 @@ private fun writeFixture(root: File, repository: File, release: String) {
         write("$base/web/index.html", "<html>$mc legacy reference</html>")
         write("$base/typescript/tsconfig.json", "{\"include\":[\"headers/*.d.ts\"]}")
         write("$base/typescript/headers/Graal.d.ts", "// Graal support headers\n")
-        write("$base/typescript/headers/JsMacros-$release.d.ts", "// $mc typings\n")
+        write("$base/typescript/headers/McMacros-$release.d.ts", "// $mc typings\n")
         write("$base/python/README.md", "$mc Python stub instructions\n")
-        write("$base/python/JsMacrosAC/Core.py", "\"\"\"$mc Python stubs\"\"\"\n")
+        write("$base/python/McMacrosAC/Core.py", "\"\"\"$mc Python stubs\"\"\"\n")
         write("build/docs/vitepress/.vitepress/dist/${docsDirectoryName(release)}/$mc/index.html", "<html>$mc VitePress reference</html>")
         // Raw site sources should never enter the devkit.
         write("$base/vitepress/content/unused.md", "not rendered")
@@ -156,7 +156,7 @@ private fun writeFixture(root: File, repository: File, release: String) {
         write("build/docs/vitepress/.vitepress/dist/$siteFile", siteFile)
     }
     write("build/docs/targets/99.0/typescript/headers/old.d.ts", "stale, unselected target")
-    write("dist/jsmacrosce-extensions-1.21.5-$release.zip", "obsolete extension pack")
+    write("dist/mcmacros-extensions-1.21.5-$release.zip", "obsolete extension pack")
 }
 
 private fun rejectArchive(source: File, destination: File, drop: (String) -> Boolean, verify: (File) -> Unit) {

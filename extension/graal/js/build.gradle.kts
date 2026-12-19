@@ -2,7 +2,7 @@ import org.gradle.api.artifacts.ResolvedArtifact
 import org.gradle.language.jvm.tasks.ProcessResources
 
 plugins {
-    id("jsmacros-extension")
+    id("mcmacros-extension")
 }
 
 val minecraftVersion = EXTENSION_CORE_TARGET
@@ -71,13 +71,13 @@ dependencies {
 // Collect embedded dependency paths for the json file
 fun getEmbeddedDepPaths(): String =
     filteredEmbedFiles.get().joinToString(", ") { file ->
-        "\"META-INF/jsmacroscedeps/${file.name}\""
+        "\"META-INF/mcmacrosdeps/${file.name}\""
     }
 
 // Process resources to expand dependencies placeholder
 tasks.named<ProcessResources>("processResources") {
     inputs.files(filteredEmbedFiles)
-    filesMatching("jsmacrosce.ext.graaljs.json") {
+    filesMatching("mcmacros.ext.graaljs.json") {
         expand(mapOf("dependencies" to getEmbeddedDepPaths()))
     }
 }
@@ -86,7 +86,7 @@ tasks.named<ProcessResources>("processResources") {
 tasks.named<Jar>("jar") {
     dependsOn(embedDeps)
     from(filteredEmbedFiles) {
-        into("META-INF/jsmacroscedeps")
+        into("META-INF/mcmacrosdeps")
     }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }

@@ -90,7 +90,7 @@ if (stonecutterBuild.eval(minecraft_version, ">=26.3")) {
         dependsOn(tasks.named("classes"), "${commonProject.path}:compileTestJava")
         classpath = bindingLibraries + sourceSets.main.get().runtimeClasspath +
                 files(commonProject.layout.buildDirectory.dir("classes/java/test"))
-        mainClass.set("com.jsmacrosce.MixinBindingsTest")
+        mainClass.set("com.mcmacros.MixinBindingsTest")
         args(sourceSets.main.get().output.classesDirs.files.map { it.absolutePath })
     }
     tasks.named("check") { dependsOn(bindingCheck) }

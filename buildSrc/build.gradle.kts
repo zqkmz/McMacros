@@ -41,7 +41,7 @@ val testDocBodyRenderer by tasks.registering(JavaExec::class) {
     description = "Checks example language rendering without a Minecraft classpath"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.core.util.DocBodyRendererTest")
+    mainClass.set("com.mcmacros.doclet.core.util.DocBodyRendererTest")
 }
 
 val testTsRenderer by tasks.registering(JavaExec::class) {
@@ -49,7 +49,7 @@ val testTsRenderer by tasks.registering(JavaExec::class) {
     description = "Checks JSDoc references and library parameter replacements"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.core.render.TsRendererTest")
+    mainClass.set("com.mcmacros.doclet.core.render.TsRendererTest")
 }
 
 val testExternalTypeLinks by tasks.registering(JavaExec::class) {
@@ -57,7 +57,7 @@ val testExternalTypeLinks by tasks.registering(JavaExec::class) {
     description = "Checks version-aware Minecraft and external Javadoc class links"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.core.util.ExternalTypeLinksTest")
+    mainClass.set("com.mcmacros.doclet.core.util.ExternalTypeLinksTest")
 }
 
 val testDocletLinks by tasks.registering(JavaExec::class) {
@@ -65,7 +65,7 @@ val testDocletLinks by tasks.registering(JavaExec::class) {
     description = "Runs all four doclets on offline fixtures for old and unobfuscated Minecraft links"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.core.util.DocletLinksTest")
+    mainClass.set("com.mcmacros.doclet.core.util.DocletLinksTest")
     args(layout.buildDirectory.dir("doclet-link-tests").get().asFile.absolutePath)
 }
 
@@ -74,7 +74,7 @@ val testSiteMetadata by tasks.registering(JavaExec::class) {
     description = "Checks generated page descriptions keep literal type arguments"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.core.webdoclet.SiteMetadataTest")
+    mainClass.set("com.mcmacros.doclet.core.webdoclet.SiteMetadataTest")
 }
 
 tasks.named("check") {
@@ -86,7 +86,7 @@ tasks.register<JavaExec>("testExternalJavadocIndexes") {
     description = "Checks external Javadoc index fallback, validation and bounded HTTP retries"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.options.LinksTest")
+    mainClass.set("com.mcmacros.doclet.options.LinksTest")
     args(layout.buildDirectory.dir("external-index-tests").get().asFile.absolutePath)
 }
 
@@ -104,7 +104,7 @@ tasks.register<JavaExec>("testMarkdownWriter") {
     description = "Checks website indexes and nested supporting-type presentation"
     dependsOn(tasks.named("testClasses"))
     classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("com.jsmacrosce.doclet.core.render.MarkdownWriterTest")
+    mainClass.set("com.mcmacros.doclet.core.render.MarkdownWriterTest")
     args(layout.buildDirectory.dir("markdown-writer-tests").get().asFile.absolutePath)
 }
 

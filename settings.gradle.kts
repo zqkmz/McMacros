@@ -56,15 +56,13 @@ plugins {
 }
 
 // This should match the folder name of the project, or else IDEA may complain (see https://youtrack.jetbrains.com/issue/IDEA-317606)
-rootProject.name = "JsMacrosCE"
+rootProject.name = "McMacros"
 
 include("common")
 include("fabric")
-include("neoforge")
 include("extension")
 include("extension:graal")
 include("extension:graal:js")
-include("extension:graal:python")
 
 stonecutter {
     kotlinController = true
@@ -79,9 +77,6 @@ stonecutter {
         branch("fabric") {
             versions("1.21.5", "1.21.8", "1.21.10", "1.21.11")
             versions("26.1.2", "26.2", "26.3").buildscript("unobf.gradle.kts")
-        }
-        branch("neoforge") {
-            versions("1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3")
         }
     }
 }

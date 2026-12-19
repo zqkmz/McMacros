@@ -68,7 +68,7 @@ fun Project.registerDocumentationTasks(supportedVersions: List<String>, defaultT
         kinds.forEach { (kind, doclet) ->
             val generateName = "generate${kind}Doc$suffix"
             val output = when (kind) {
-                "Py" -> "python/JsMacrosAC"
+                "Py" -> "python/McMacrosAC"
                 "TS" -> "typescript/headers"
                 "Web" -> "web"
                 else -> "vitepress"
@@ -90,7 +90,7 @@ fun Project.registerDocumentationTasks(supportedVersions: List<String>, defaultT
                 destinationDir = File(targetRoot, output)
                 inputs.property("minecraftVersion", minecraft)
                 inputs.property("modVersion", docletVersion)
-                options.doclet = "com.jsmacrosce.doclet.core.$doclet.Main"
+                options.doclet = "com.mcmacros.doclet.core.$doclet.Main"
                 options.docletpath = (listOf(docletJar) + docletLibraries.files).toMutableList()
                 (options as CoreJavadocOptions).addStringOption("v", docletVersion)
                 if (kind == "Web" || kind == "Vitepress") {

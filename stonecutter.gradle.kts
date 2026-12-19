@@ -143,11 +143,9 @@ val supportedVersions = listOf("1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1.2
 val mcVersionsToBuild = if (IS_CI) supportedVersions else listOf(supportedVersions.last())
 val mcVersion = mcVersionsToBuild.first() // for backward compatibility
 
-val loaders = listOf("fabric", "neoforge")
+val loaders = listOf("fabric")
 
-val jsmExtensions = listOf(
-    SharedExtensionArtifact(path = ":extension:graal:python", id = "graalpy")
-)
+val jsmExtensions = listOf<SharedExtensionArtifact>()
 
 val artifactBaseName = providers.provider { "$modId-$mcVersion-$channel-$version" }
 
@@ -180,18 +178,11 @@ if (project == rootProject) {
 
     val activeVersion = activeStonecutterVersion.get()
     val fabricRunClientPath = ":fabric:$activeVersion:runClient"
-    val neoforgeRunClientPath = ":neoforge:$activeVersion:runClient"
 
     tasks.register("runFabricClient") {
         group = "run"
         description = "Runs the Fabric client for the active Stonecutter version"
         dependsOn(fabricRunClientPath)
-    }
-
-    tasks.register("runNeoforgeClient") {
-        group = "run"
-        description = "Runs the NeoForge client for the active Stonecutter version"
-        dependsOn(neoforgeRunClientPath)
     }
 }
 
@@ -248,20 +239,20 @@ gradle.projectsEvaluated {
         .orElse(providers.environmentVariable("MODRINTH_TOKEN"))
     val githubRepo = providers.gradleProperty("github_repository")
         .orElse(providers.environmentVariable("GITHUB_REPOSITORY"))
-        .orElse("JsMacrosCE/JsMacros")
+        .orElse("McMacros/McMacros")
     val githubToken = providers.environmentVariable("GITHUB_TOKEN")
     val githubCommitish = providers.environmentVariable("GITHUB_SHA").orElse("main")
     val githubTagName = providers.provider { "v${project.version}" }
 
     fun modrinthChangelog(loader: String, targetMcVersion: String): String = """
-        JsMacrosCE ${project.version} for $loader on Minecraft $targetMcVersion.
-        Source: https://github.com/JsMacrosCE/JsMacros
+        McMacros ${project.version} for $loader on Minecraft $targetMcVersion.
+        Source: https://github.com/McMacros/McMacros
     """.trimIndent()
 
     fun githubChangelog(): String = """
-        ${releaseType.toString().lowercase(Locale.getDefault()).capitalized()} Release for JsMacrosCE ${project.version}.
+        ${releaseType.toString().lowercase(Locale.getDefault()).capitalized()} Release for McMacros ${project.version}.
         Supported Minecraft versions: ${mcVersionsToBuild.joinToString(", ")}.
-        Alpha, beta, and release builds are available on Modrinth: https://modrinth.com/mod/jsmacrosce/versions
+        Alpha, beta, and release builds are available on Modrinth: https://modrinth.com/mod/mcmacros/versions
     """.trimIndent()
 
     publishMods {
@@ -282,7 +273,7 @@ gradle.projectsEvaluated {
                         modLoaders.set(listOf(loader))
 
                         version.set("${project.version}+$targetMcVersion-$loader")
-                        displayName.set("JsMacrosCE ${project.version} ($loader $targetMcVersion)")
+                        displayName.set("McMacros ${project.version} ($loader $targetMcVersion)")
                         changelog.set(modrinthChangelog(loader, targetMcVersion))
                         type.set(releaseType)
                         file.set(
@@ -299,7 +290,7 @@ gradle.projectsEvaluated {
             repository.set(githubRepo)
             commitish.set(githubCommitish)
             tagName.set(githubTagName)
-            displayName.set("JsMacrosCE ${project.version}")
+            displayName.set("McMacros ${project.version}")
             changelog.set(githubChangelog())
             type.set(releaseType)
             allowEmptyFiles.set(true)
