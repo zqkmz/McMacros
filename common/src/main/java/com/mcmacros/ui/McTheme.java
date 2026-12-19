@@ -156,4 +156,46 @@ public final class McTheme {
             g.fill(0, y, width, y + 1, GRID);
         }
     }
+
+    /**
+     * Fills a rectangle with only some corners cut diagonally, like the McMacros cards (top-left and
+     * bottom-right cut) and side panel (top-right and bottom-left cut).
+     */
+    public static void fillCorners(GuiGraphics g, int x1, int y1, int x2, int y2, int cut, boolean tl, boolean tr, boolean bl, boolean br, int color) {
+        cut = Math.max(0, Math.min(cut, Math.min(x2 - x1, y2 - y1) / 2));
+        for (int i = 0; i < cut; i++) {
+            int inset = cut - i;
+            g.fill(x1 + (tl ? inset : 0), y1 + i, x2 - (tr ? inset : 0), y1 + i + 1, color);
+            g.fill(x1 + (bl ? inset : 0), y2 - i - 1, x2 - (br ? inset : 0), y2 - i, color);
+        }
+        g.fill(x1, y1 + cut, x2, y2 - cut, color);
+    }
+
+    /** Draws a one-pixel outline matching {@link #fillCorners}. */
+    public static void outlineCorners(GuiGraphics g, int x1, int y1, int x2, int y2, int cut, boolean tl, boolean tr, boolean bl, boolean br, int color) {
+        cut = Math.max(0, Math.min(cut, Math.min(x2 - x1, y2 - y1) / 2));
+        g.fill(x1 + (tl ? cut : 0), y1, x2 - (tr ? cut : 0), y1 + 1, color);
+        g.fill(x1 + (bl ? cut : 0), y2 - 1, x2 - (br ? cut : 0), y2, color);
+        g.fill(x1, y1 + (tl ? cut : 0), x1 + 1, y2 - (bl ? cut : 0), color);
+        g.fill(x2 - 1, y1 + (tr ? cut : 0), x2, y2 - (br ? cut : 0), color);
+        for (int i = 1; i < cut; i++) {
+            int inset = cut - i;
+            if (tl) g.fill(x1 + inset, y1 + i, x1 + inset + 1, y1 + i + 1, color);
+            if (tr) g.fill(x2 - inset - 1, y1 + i, x2 - inset, y1 + i + 1, color);
+            if (bl) g.fill(x1 + inset, y2 - i - 1, x1 + inset + 1, y2 - i, color);
+            if (br) g.fill(x2 - inset - 1, y2 - i - 1, x2 - inset, y2 - i, color);
+        }
+    }
+
+    /** A card: top-left and bottom-right corners cut. */
+    public static void card(GuiGraphics g, int x1, int y1, int x2, int y2, int cut, int fill, int outline) {
+        fillCorners(g, x1, y1, x2, y2, cut, true, false, false, true, fill);
+        outlineCorners(g, x1, y1, x2, y2, cut, true, false, false, true, outline);
+    }
+
+    /** A side panel: top-right and bottom-left corners cut. */
+    public static void sidePanel(GuiGraphics g, int x1, int y1, int x2, int y2, int cut, int fill, int outline) {
+        fillCorners(g, x1, y1, x2, y2, cut, false, true, true, false, fill);
+        outlineCorners(g, x1, y1, x2, y2, cut, false, true, true, false, outline);
+    }
 }

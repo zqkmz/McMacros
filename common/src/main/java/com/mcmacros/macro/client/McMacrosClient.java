@@ -70,7 +70,7 @@ public class McMacrosClient extends McMacros {
             clientCore.services.startReloadListener();
         }
         PacketByteBufferHelper.init();
-        com.mcmacros.macro.client.mcmacros.McServices.init();
+        com.mcmacros.macro.client.feature.McServices.init();
         Runtime.getRuntime().addShutdownHook(new Thread(() -> new EventQuitGame().trigger()));
     }
 

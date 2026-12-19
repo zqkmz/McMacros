@@ -90,12 +90,13 @@ public class TickBasedEvents {
     public static void onTick(Minecraft mc) {
         if (McMacrosClient.keyBinding.consumeClick() && GuiCompat.screen(mc) == null) {
             if (McMacrosClient.prevScreen == null) {
-                McMacrosClient.prevScreen = new com.mcmacros.macro.client.gui.screens.ServiceScreen(null);
+                McMacrosClient.prevScreen = new com.mcmacros.macro.client.gui.screens.McMacrosScreen(null);
             }
             GuiCompat.setScreen(mc, McMacrosClient.prevScreen);
         }
 
-        com.mcmacros.macro.client.mcmacros.McServices.tick();
+        com.mcmacros.macro.client.feature.McServices.tick();
+        com.mcmacros.macro.client.feature.DevPreview.tick(mc);
         FClient.tickSynchronizer.tick();
         serverListPinger.tick();
 

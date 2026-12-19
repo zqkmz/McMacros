@@ -19,7 +19,7 @@ public class ModMenuEntry implements ModMenuApi {
         @Override
         public BaseScreen create(Screen parent) {
             if (McMacrosClient.prevScreen == null) {
-                McMacrosClient.prevScreen = new com.mcmacros.macro.client.gui.screens.ServiceScreen(null);
+                McMacrosClient.prevScreen = new com.mcmacros.macro.client.gui.screens.McMacrosScreen(null);
             }
 
             return McMacrosClient.prevScreen;

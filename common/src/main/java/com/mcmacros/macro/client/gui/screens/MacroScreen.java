@@ -174,6 +174,12 @@ public class MacroScreen extends BaseScreen {
     }
 
     public void editFile(File file) {
+        openEditor(this, file);
+    }
+
+    /** Opens a script in the configured external editor, or in the built-in editor with {@code parent} to return to. */
+    public static void openEditor(Screen parent, File file) {
+        net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
         if (file != null && file.exists() && file.isFile()) {
             if (McMacrosClient.clientCore.config.getOptions(ClientConfigV2.class).externalEditor) {
                 String[] args = McMacrosClient.clientCore.config.getOptions(ClientConfigV2.class).externalEditorCommand.split("\\s+");
@@ -209,8 +215,7 @@ public class MacroScreen extends BaseScreen {
                 System.out.println(System.getenv("PATH"));
                 System.out.printf("Failed to run cmd '%s'", McMacrosClient.clientCore.config.getOptions(ClientConfigV2.class).externalEditorCommand);
             }
-            assert minecraft != null;
-            GuiCompat.setScreen(minecraft, new EditorScreen(this, file));
+            GuiCompat.setScreen(minecraft, new EditorScreen(parent, file));
         }
     }
 

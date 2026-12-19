@@ -1,4 +1,4 @@
-package com.mcmacros.macro.client.mcmacros;
+package com.mcmacros.macro.client.feature;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

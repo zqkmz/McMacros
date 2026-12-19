@@ -9,7 +9,7 @@ import com.mcmacros.macro.client.McMacrosClient;
 import com.mcmacros.macro.client.gui.overlays.TextOverlay;
 import com.mcmacros.macro.client.gui.screens.MacroScreen;
 import com.mcmacros.macro.client.gui.screens.ServiceScreen;
-import com.mcmacros.macro.client.mcmacros.McServices;
+import com.mcmacros.macro.client.feature.McServices;
 import com.mcmacros.macro.core.service.ServiceManager;
 import com.mcmacros.macro.core.service.ServiceTrigger;
 import com.mcmacros.ui.McTheme;

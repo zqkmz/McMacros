@@ -1,4 +1,4 @@
-package com.mcmacros.macro.client.mcmacros;
+package com.mcmacros.macro.client.feature;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;

@@ -78,7 +78,7 @@ public abstract class MixinMinecraftClient {
     @Inject(at = @At(value = "FIELD", target = "Lnet/minecraft/client/Minecraft;screen:Lnet/minecraft/client/gui/screens/Screen;", opcode = Opcodes.PUTFIELD), method = "setScreen")
     public void onOpenScreen(Screen newScreen, CallbackInfo info) {
         if (mcmacros$prevScreen == null) {
-            mcmacros$prevScreen = new com.mcmacros.macro.client.gui.screens.ServiceScreen(null);
+            mcmacros$prevScreen = new com.mcmacros.macro.client.gui.screens.McMacrosScreen(null);
         }
 
         if (newScreen != screen) {
